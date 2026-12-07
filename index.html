@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planilhas: analisando dados e gráficos</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+}
+
+header {
+    background: linear-gradient(135deg, #315cbd, #6c8ee8);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+h2 {
+    color: #315cbd;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    background: #315cbd;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #23458f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #e8efff;
+}
+
+.grafico {
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    height: 230px;
+    padding: 15px 5px 0;
+    border-bottom: 2px solid #64748b;
+    gap: 10px;
+}
+
+.coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    height: 100%;
+    flex: 1;
+}
+
+.barra {
+    width: 75%;
+    max-width: 65px;
+    background: #6489e8;
+    border-radius: 7px 7px 0 0;
+    min-height: 2px;
+    transition: height 0.3s;
+}
+
+.valor {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.dia {
+    font-size: 12px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.resultado {
+    background: #e8efff;
+    padding: 18px;
+    border-radius: 10px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+footer {
+    background: #315cbd;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .dia {
+        font-size: 10px;
+    }
+
+    th, td {
+        padding: 8px 4px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📊 Planilhas: analisando dados e gráficos</h1>
+    <p>Transformando números em informações!</p>
+</header>
+
+<div class="container">
+
+    <section class="card">
+        <h2>📚 O que são planilhas?</h2>
+
+        <p>
+            Planilhas são ferramentas utilizadas para organizar,
+            armazenar e analisar informações. Elas permitem realizar
+            cálculos, comparar números e criar gráficos.
+        </p>
+
+        <p>
+            Com elas, podemos transformar dados em informações
+            que facilitam a compreensão de diferentes situações.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>📝 Nossa tabela de dados</h2>
+
+        <p>
+            O exemplo abaixo apresenta uma quantidade fictícia
+            de livros lidos por alunos durante uma semana.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Dia</th>
+                    <th>Livros lidos</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabela"></tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>➕ Adicione seus próprios dados</h2>
+
+        <label>Dia:</label>
+        <input type="text" id="novoDia" placeholder="Ex: Sábado">
+
+        <label>Quantidade de livros:</label>
+        <input type="number" id="novoValor" min="0" placeholder="Ex: 12">
+
+        <button onclick="adicionar()">Adicionar à tabela</button>
+
+        <p id="mensagem"></p>
+    </section>
+
+    <section class="card">
+        <h2>📈 Gráfico de barras</h2>
+
+        <p>
+            O gráfico permite comparar a quantidade de livros
+            lidos em cada dia. Quanto maior a barra, maior o valor.
+        </p>
+
+        <div class="grafico" id="grafico"></div>
+    </section>
+
+    <section class="card">
+        <h2>🔍 Analisando os resultados</h2>
+
+        <button onclick="analisar()">Analisar dados</button>
+
+        <div class="resultado" id="resultado">
+            Clique no botão para visualizar a análise.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>💡 O que aprendemos?</h2>
+
+        <ul>
+            <li>Organizar dados em tabelas.</li>
+            <li>Comparar diferentes quantidades.</li>
+            <li>Interpretar gráficos de barras.</li>
+            <li>Calcular totais e médias.</li>
+            <li>Utilizar informações para tirar conclusões.</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>Projeto educativo | Planilhas e análise de dados 📊</p>
+</footer>
+
+<script>
+let dados = [
+    {dia: "Segunda", valor: 5},
+    {dia: "Terça", valor: 8},
+    {dia: "Quarta", valor: 12},
+    {dia: "Quinta", valor: 7},
+    {dia: "Sexta", valor: 10}
+];
+
+function atualizar() {
+    let tabela = document.getElementById("tabela");
+    let grafico = document.getElementById("grafico");
+
+    tabela.innerHTML = "";
+    grafico.innerHTML = "";
+
+    let maior = Math.max(...dados.map(item => item.valor), 1);
+
+    dados.forEach(item => {
+        tabela.innerHTML += `
+            <tr>
+                <td>${item.dia}</td>
+                <td>${item.valor}</td>
+            </tr>
+        `;
+
+        let altura = (item.valor / maior) * 160;
+
+        grafico.innerHTML += `
+            <div class="coluna">
+                <span class="valor">${item.valor}</span>
+                <div class="barra" style="height:${altura}px"></div>
+                <span class="dia">${item.dia}</span>
+            </div>
+        `;
+    });
+}
+
+function adicionar() {
+    let dia = document.getElementById("novoDia").value.trim();
+    let valor = Number(document.getElementById("novoValor").value);
+    let mensagem = document.getElementById("mensagem");
+
+    if (dia === "" || !Number.isInteger(valor) || valor < 0) {
+        mensagem.innerHTML = "Preencha os campos corretamente!";
+        mensagem.style.color = "red";
+        return;
+    }
+
+    dados.push({dia: dia, valor: valor});
+
+    atualizar();
+
+    mensagem.innerHTML = "Dado adicionado com sucesso!";
+    mensagem.style.color = "green";
+
+    document.getElementById("novoDia").value = "";
+    document.getElementById("novoValor").value = "";
+}
+
+function analisar() {
+    let valores = dados.map(item => item.valor);
+
+    let total = valores.reduce((soma, valor) => soma + valor, 0);
+    let media = total / valores.length;
+
+    let maior = dados.reduce((a, b) =>
+        a.valor >= b.valor ? a : b
+    );
+
+    let menor = dados.reduce((a, b) =>
+        a.valor <= b.valor ? a : b
+    );
+
+    document.getElementById("resultado").innerHTML = `
+        <strong>📊 Resultado da análise:</strong><br>
+        Total de livros: ${total}<br>
+        Média por dia: ${media.toFixed(1)} livros<br>
+        Maior quantidade: ${maior.dia} (${maior.valor} livros)<br>
+        Menor quantidade: ${menor.dia} (${menor.valor} livros)<br><br>
+        <strong>Conclusão:</strong> Os dados mostram que a quantidade
+        de livros lidos variou durante a semana.
+    `;
+}
+
+atualizar();
+</script>
+
+</body>
+</html>
